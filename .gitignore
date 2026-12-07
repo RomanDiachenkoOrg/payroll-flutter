@@ -45,3 +45,7 @@ app.*.map.json
 # Local databases / coverage
 *.db
 coverage/
+
+# qualinaut: local state and secrets
+.qlt/
+.env
