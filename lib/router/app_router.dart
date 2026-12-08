@@ -60,6 +60,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.login,
         builder: (context, state) => const LoginScreen(),
       ),
+      // A payslip opens over the shell, on the root navigator. go_router asserts that a
+      // ShellRoute's direct children use the shell's navigator, so it lives here.
+      GoRoute(
+        path: '${Routes.payslips}/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => PayslipScreen(payslipId: _idParam(state)),
+      ),
       ShellRoute(
         navigatorKey: _shellKey,
         builder: (context, state, child) =>
@@ -128,12 +135,6 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: Routes.myPayslips,
             builder: (context, state) => const MyPayslipsScreen(),
-          ),
-          GoRoute(
-            path: '${Routes.payslips}/:id',
-            parentNavigatorKey: _rootKey,
-            builder: (context, state) =>
-                PayslipScreen(payslipId: _idParam(state)),
           ),
           GoRoute(
             path: Routes.reports,
